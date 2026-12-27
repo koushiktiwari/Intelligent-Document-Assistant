@@ -80,7 +80,7 @@ The project demonstrates practical implementation of document processing, vector
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/Intelligent-document-associate.git
+git clone https://github.com/koushiktiwari/Intelligent-Document-Assistant.git
 cd Intelligent-document-associate
 ```
 
