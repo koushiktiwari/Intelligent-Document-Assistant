@@ -16,7 +16,7 @@ class RAGPipeline:
         self,
         question: str,
         top_k: int = 5,
-        max_distance: float = 1.00,
+        max_distance: float = 0.80,
         document_id: Optional[str] = None,
     ) -> List[Dict]:
         if not isinstance(question, str) or not question.strip():
@@ -88,7 +88,7 @@ class RAGPipeline:
         self,
         question: str,
         top_k: int = 5,
-        max_distance: float = 1.00,
+        max_distance: float = 0.80,
         document_id: Optional[str] = None,
     ) -> Dict:
         started = time.perf_counter()
@@ -99,6 +99,21 @@ class RAGPipeline:
             document_id=document_id,
         )
         latency_ms = (time.perf_counter() - started) * 1000
+        collection_count = (
+            self.vector_store.get_collection_count()
+            if hasattr(self.vector_store, "get_collection_count")
+            else None
+        )
+        answerability = (
+            "supported"
+            if retrieved
+            else (
+                "no_indexed_documents"
+                if collection_count == 0
+                else "insufficient_evidence"
+            )
+        )
+
         return {
             "chunks": retrieved,
             "retrieved_chunks": len(retrieved),
@@ -106,6 +121,12 @@ class RAGPipeline:
             "top_k": top_k,
             "max_distance": max_distance,
             "document_id": document_id,
+            "answerability": answerability,
+            "best_distance": (
+                round(min(float(chunk["distance"]) for chunk in retrieved), 4)
+                if retrieved
+                else None
+            ),
         }
 
     def build_context(self, retrieved_chunks: List[Dict]):
@@ -135,24 +156,3 @@ class RAGPipeline:
             )
 
         return "\n\n".join(context_parts), source_mapping
-
-    def ask(self, question: str, top_k: int = 5, max_distance: float = 1.00, document_id: Optional[str] = None) -> Dict:
-        """Return retrieved context and validated source mappings for frontend Puter generation."""
-        diagnostics = self.retrieve_with_diagnostics(
-            question,
-            top_k=top_k,
-            max_distance=max_distance,
-            document_id=document_id,
-        )
-        context, source_mapping = self.build_context(diagnostics["chunks"])
-        return {
-            "question": question.strip(),
-            "answer": "" if not context else None,
-            "context": context,
-            "citations": source_mapping,
-            "sources": list(source_mapping.values()),
-            "retrieved_chunks": diagnostics["retrieved_chunks"],
-            "latency_ms": diagnostics["latency_ms"],
-            "top_k": top_k,
-            "max_distance": max_distance,
-        }

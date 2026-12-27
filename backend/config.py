@@ -21,7 +21,9 @@ MAX_UPLOAD_BYTES = int(os.getenv("MAX_UPLOAD_BYTES", str(15 * 1024 * 1024)))
 CHUNK_SIZE = int(os.getenv("CHUNK_SIZE", "500"))
 CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP", "100"))
 DEFAULT_TOP_K = int(os.getenv("DEFAULT_TOP_K", "5"))
-DEFAULT_MAX_DISTANCE = float(os.getenv("DEFAULT_MAX_DISTANCE", "1.00"))
+# This is a conservative starting point, not a universal quality score. Calibrate
+# it against the labelled collection whenever the embedding model or chunking changes.
+DEFAULT_MAX_DISTANCE = float(os.getenv("DEFAULT_MAX_DISTANCE", "0.80"))
 CORS_ORIGINS = [
     origin.strip()
     for origin in os.getenv(

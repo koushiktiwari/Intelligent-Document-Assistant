@@ -45,7 +45,12 @@ export const api = {
     request(`/documents/${encodeURIComponent(documentId)}`, {
       method: "DELETE",
     }),
-  retrieveContext: (question, topK = 10, maxDistance = 1.0, documentId = null) =>
+  retrieveContext: (
+    question,
+    topK = 5,
+    maxDistance = 0.8,
+    documentId = null,
+  ) =>
     request("/retrieve-context", {
       method: "POST",
       headers: { "Content-Type": "application/json" },

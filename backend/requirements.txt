@@ -10,69 +10,20 @@ python-multipart==0.0.20
 # -------------------------------
 pymupdf==1.26.5
 
-# -------------------------------
-# GenAI and LLM Integration
-# -------------------------------
+# Configuration
 python-dotenv==1.2.1
 
-# -------------------------------
 # Embeddings
-# -------------------------------
 sentence-transformers==5.1.2
+numpy==2.0.2
 
-# -------------------------------
 # Vector Database
-# -------------------------------
 chromadb==1.5.9
 
-# -------------------------------
-# RAG Framework
-# -------------------------------
-langchain
-langchain-core
-langchain-community
+# Text chunking and validation
 langchain-text-splitters
-langchain-openai
-langchain-chroma
-
-# -------------------------------
-# Database
-# -------------------------------
-sqlalchemy
-psycopg[binary]
-alembic
-
-# -------------------------------
-# Authentication and Security
-# -------------------------------
-python-jose[cryptography]
-passlib[bcrypt]
-bcrypt
-email-validator
-
-# -------------------------------
-# Data Validation
-# -------------------------------
 pydantic
-pydantic-settings
 
-# -------------------------------
-# HTTP Requests
-# -------------------------------
-httpx
-requests
-
-# -------------------------------
 # Testing
-# -------------------------------
 pytest==8.4.2
 pytest-asyncio==1.2.0
-
-# -------------------------------
-# Utilities
-# -------------------------------
-tiktoken
-numpy==2.0.2
-pandas
-tenacity
-orjson

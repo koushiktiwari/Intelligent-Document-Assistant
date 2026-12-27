@@ -209,11 +209,11 @@ function App() {
             <DocumentManager documents={documents} onChanged={refresh} />
           </main>
         )}
-        {view === "chat" && (
-          <ErrorBoundary>
+        <ErrorBoundary>
+          <div hidden={view !== "chat"}>
             <Chat documents={documents} />
-          </ErrorBoundary>
-        )}
+          </div>
+        </ErrorBoundary>
         {view === "evaluation" && (
           <main className="page-container">
             <section className="panel evaluation-panel">
@@ -260,6 +260,18 @@ function App() {
                         {evaluation.aggregate.latency_ms.toFixed(1)} ms
                       </strong>
                     </article>
+                    {evaluation.unanswerable_questions > 0 && (
+                      <article className="metric-card">
+                        <span>Abstention</span>
+                        <strong>
+                          {(
+                            (evaluation.aggregate.abstention_accuracy || 0) *
+                            100
+                          ).toFixed(1)}
+                          %
+                        </strong>
+                      </article>
+                    )}
                   </div>
                   <h3>Question results</h3>
                   {evaluation.questions?.map((item, index) => (

@@ -159,44 +159,35 @@ def delete_document(document_id: str):
     }
 
 
-@app.post("/chat")
-def chat_with_documents(request: ChatRequest):
+@app.post("/retrieve-context")
+def retrieve_context(request: ChatRequest):
     try:
-        result = rag_pipeline.ask(
+        diagnostics = rag_pipeline.retrieve_with_diagnostics(
             question=request.question,
             top_k=request.top_k,
             max_distance=request.max_distance,
             document_id=request.document_id,
         )
-        return {"success": True, "data": result}
-    except ValueError as error:
-        raise HTTPException(status_code=400, detail=str(error))
-    except Exception:
-        logger.exception("Unexpected chat retrieval failure")
-        raise HTTPException(status_code=500, detail="Failed to retrieve document context.")
-
-
-@app.post("/retrieve-context")
-def retrieve_context(request: ChatRequest):
-    try:
-        context, citations = rag_pipeline.build_context(
-            rag_pipeline.retrieve_context(
-                question=request.question,
-                top_k=request.top_k,
-                max_distance=request.max_distance,
-                document_id=request.document_id,
-            )
-        )
+        context, citations = rag_pipeline.build_context(diagnostics["chunks"])
         return {
             "success": True,
             "context": context,
             "citations": citations,
             "sources": list(citations.values()),
-            "retrieved_chunks": len(citations),
+            "retrieved_chunks": diagnostics["retrieved_chunks"],
+            "answerability": diagnostics["answerability"],
+            "best_distance": diagnostics["best_distance"],
+            "latency_ms": diagnostics["latency_ms"],
+            "top_k": diagnostics["top_k"],
+            "max_distance": diagnostics["max_distance"],
             "message": (
                 "Relevant document content retrieved successfully."
-                if citations
-                else "No sufficiently relevant document content found."
+                if diagnostics["answerability"] == "supported"
+                else (
+                    "No documents have been indexed yet."
+                    if diagnostics["answerability"] == "no_indexed_documents"
+                    else "No sufficiently relevant document content found."
+                )
             ),
         }
     except ValueError as error:
@@ -218,4 +209,3 @@ def evaluation_report():
         return json.loads(report_path.read_text(encoding="utf-8"))
     except Exception:
         raise HTTPException(status_code=500, detail="The evaluation report could not be read.")
-

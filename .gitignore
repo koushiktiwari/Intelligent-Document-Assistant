@@ -3,6 +3,12 @@
 __pycache__/
 *.py[cod]
 .env
+.pytest_cache/
+
+# Local retrieval data and generated evaluation output
+backend/chroma_db/
+backend/test_chroma_db/
+backend/evaluation/evaluation_report.json
 
 # Node
 node_modules/

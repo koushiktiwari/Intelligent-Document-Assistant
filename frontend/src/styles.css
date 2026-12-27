@@ -413,7 +413,7 @@ button {
   border-radius: 14px 14px 14px 3px;
 }
 .message.assistant .message-body {
-  background: #f2f4f7;
+  background: #02102b;
   color: var(--text);
 }
 .message-body p {

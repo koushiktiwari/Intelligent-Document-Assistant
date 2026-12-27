@@ -8,7 +8,12 @@
     ],
     "relevant_document_ids": ["kaushal_2.pdf"],
     "expected_answer": "The study examines whether crowdsourcing community response through a geospatial smartphone alert system can expand volunteer response and improve understanding of non-arrest patients.",
-    "key_facts": ["Verified Responder", "PulsePoint", "community response", "out-of-hospital cardiac arrest"]
+    "key_facts": [
+      "Verified Responder",
+      "PulsePoint",
+      "community response",
+      "out-of-hospital cardiac arrest"
+    ]
   },
   {
     "question": "What EMS assessment is most common in the Verified Responder study?",
@@ -22,13 +27,31 @@
     "relevant_chunk_ids": ["kaushal_2.pdf_p2_c2", "kaushal_2.pdf_p4_c1"],
     "relevant_document_ids": ["kaushal_2.pdf"],
     "expected_answer": "It uses a prospective cohort design and descriptive statistics to compare public and private locations and EMS treatments.",
-    "key_facts": ["prospective cohort", "descriptive statistics", "public locations", "private locations"]
+    "key_facts": [
+      "prospective cohort",
+      "descriptive statistics",
+      "public locations",
+      "private locations"
+    ]
   },
   {
     "question": "What conclusions does the study draw about volunteer responder crowdsourcing?",
     "relevant_chunk_ids": ["kaushal_2.pdf_p7_c1", "kaushal_2.pdf_p5_c1"],
     "relevant_document_ids": ["kaushal_2.pdf"],
     "expected_answer": "More than half of alerts were for conditions other than cardiac arrest, and some may benefit from earlier volunteer care, while the study notes that its findings and treatments are limited.",
-    "key_facts": ["more than half", "non-arrest conditions", "limitations", "volunteer care"]
+    "key_facts": [
+      "more than half",
+      "non-arrest conditions",
+      "limitations",
+      "volunteer care"
+    ]
+  },
+  {
+    "question": "What is the capital of France?",
+    "answerable": false,
+    "relevant_chunk_ids": [],
+    "relevant_document_ids": [],
+    "expected_answer": null,
+    "key_facts": []
   }
 ]
