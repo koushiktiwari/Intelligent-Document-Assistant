@@ -201,4 +201,4 @@ Aspiring AI Engineer · Python · Generative AI · RAG · NLP · FastAPI
 
 ## License
 
-Add a license file before distributing or open-sourcing the project.
+MIT LICENSE- [![License: MIT](https://shields.io)](LICENSE)
